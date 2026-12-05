@@ -1,15 +1,13 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
-import { X, Send, Sparkles } from 'lucide-react';
+import { X, Send, BotMessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
-// AI orb: red gradient core with a spinning conic ring (replaces the old robot image).
+// Chat assistant icon: red bot badge.
 const BotIcon = ({ size = 32 }) => (
-  <span className="relative inline-flex items-center justify-center rounded-full shrink-0" style={{ width: size, height: size }}>
-    <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#dc2626,#f59e0b,#7f1d1d,#dc2626)] animate-spin [animation-duration:4s]" />
-    <span className="absolute inset-[2px] rounded-full bg-gradient-to-br from-red-600 via-red-800 to-black" />
-    <Sparkles className="relative text-white" style={{ width: size * 0.5, height: size * 0.5 }} />
+  <span className="relative inline-flex items-center justify-center rounded-full shrink-0 bg-gradient-to-br from-red-500 to-red-800 ring-1 ring-white/15 shadow-lg shadow-red-900/40" style={{ width: size, height: size }}>
+    <BotMessageSquare className="text-white" style={{ width: size * 0.52, height: size * 0.52 }} />
   </span>
 );
 
@@ -112,7 +110,7 @@ const Chatbot = () => {
           initial={{ opacity: 0, y: 10, scale: 0.8 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 1.5, duration: 0.4 }}
-          className="fixed bottom-24 right-6 lg:bottom-28 lg:right-10 z-[100] bg-neutral-900 text-white text-[11px] px-3.5 py-2 rounded-xl shadow-2xl border border-red-900/60 flex items-center gap-1.5 pointer-events-none whitespace-nowrap font-medium tracking-wide uppercase"
+          className="max-sm:hidden fixed bottom-24 right-6 lg:bottom-28 lg:right-10 z-[100] bg-neutral-900 text-white text-[11px] px-3.5 py-2 rounded-xl shadow-2xl border border-red-900/60 flex items-center gap-1.5 pointer-events-none whitespace-nowrap font-medium tracking-wide uppercase"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
           Ask Anything

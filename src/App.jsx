@@ -217,7 +217,7 @@ function Hero({ progress }) {
   const fadeIn = (d) => ({ initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d } });
 
   return (
-    <section id="hero" className="relative min-h-[100svh] grid lg:grid-cols-[1fr_min(56.25vh,34vw)_1fr] items-end lg:items-center gap-y-6 px-6 lg:px-12 pt-28 pb-16 lg:py-24">
+    <section id="hero" className="relative min-h-[100svh] grid lg:grid-cols-[1fr_min(56.25vh,34vw)_1fr] max-lg:content-end items-end lg:items-center gap-y-3 px-6 lg:px-12 pt-28 pb-12 lg:py-24">
       <motion.div style={{ x: xL, opacity: fade }} className="lg:pr-8 flex flex-col lg:items-end lg:text-right gap-5">
         <motion.div {...fadeIn(0.2)}>
           <Badge variant="secondary" className="rounded-full gap-2 px-4 py-1.5 border-white/10 backdrop-blur">
@@ -335,7 +335,7 @@ function Signature() {
         <svg viewBox="0 0 1200 360" className="relative w-[92vw] max-w-6xl" aria-label="Kisandu Wethmal signature">
           <motion.text
             x="50%" y="58%" textAnchor="middle"
-            className="font-signature" fontSize="150"
+            className="font-signature" fontSize="150" textLength="1080" lengthAdjust="spacingAndGlyphs"
             stroke="#fff" strokeWidth="1.6" strokeDasharray="1600"
             style={{ strokeDashoffset: dash, fill: '#fff', fillOpacity: fill }}
           >
@@ -347,7 +347,7 @@ function Signature() {
             style={{ pathLength: line }}
           />
         </svg>
-        <motion.p style={{ opacity: caption }} className="relative mt-6 text-xs font-bold tracking-[0.4em] uppercase text-white/50">
+        <motion.p style={{ opacity: caption }} className="relative mt-6 px-6 text-center text-[10px] sm:text-xs font-bold tracking-[0.3em] sm:tracking-[0.4em] uppercase text-white/50">
           Thanks for scrolling — let's build something
         </motion.p>
       </div>
@@ -383,7 +383,7 @@ function App() {
 
   return (
     <ReactLenis root options={{ lerp: 0.08, smoothWheel: true }}>
-      <div className="relative bg-black text-white">
+      <div className="relative bg-black text-white overflow-x-clip">
         {!isMobile && <Suspense fallback={null}><Scene3D progress={scrollYProgress} /></Suspense>}
         <VideoStage progress={scrollYProgress} />
 
@@ -450,7 +450,7 @@ function App() {
 
         <Signature />
 
-        <div className="relative z-20 bg-black border-t border-white/10">
+        <div className="relative z-20 bg-black">
           <ContactForm />
           <footer className="py-12 flex flex-col items-center gap-6 border-t border-white/10">
             <div className="flex gap-4">
