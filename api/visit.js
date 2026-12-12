@@ -32,5 +32,8 @@ export default async function handler(req, res) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, text, disable_web_page_preview: true }),
   })
-  res.status(r.ok ? 204 : 502).end()
+  if (r.ok) return res.status(204).end()
+  const err = await r.json().catch(() => ({}))
+  console.error('Telegram error', r.status, err.description)
+  res.status(502).send(`Telegram: ${err.description || r.status}`)
 }
